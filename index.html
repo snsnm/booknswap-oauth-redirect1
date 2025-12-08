@@ -49,6 +49,18 @@
     </div>
 
     <script>
+        // Detect which OAuth provider based on URL path
+        const isSquare = window.location.pathname.includes('/square');
+        const providerName = isSquare ? 'Square Appointments' : 'Google Calendar';
+        
+        // Update page title and message based on provider
+        if (isSquare) {
+            document.title = 'BooknSwap - Square OAuth Redirect';
+            document.querySelector('h2').textContent = 'Completing Square authentication...';
+            // Change background to green for Square
+            document.body.style.background = 'linear-gradient(135deg, #00C853 0%, #00A844 100%)';
+        }
+        
         // Extract authorization code from URL
         const urlParams = new URLSearchParams(window.location.search);
         const code = urlParams.get('code');
@@ -79,6 +91,7 @@
                 // Redirect to app with authorization code
                 const redirectUrl = `${appScheme}?code=${encodeURIComponent(code)}`;
                 console.log('Redirecting to app:', redirectUrl);
+                console.log('Provider:', providerName);
                 
                 // Try to redirect immediately
                 window.location.href = redirectUrl;
